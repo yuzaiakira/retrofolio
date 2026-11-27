@@ -49,7 +49,7 @@ Created by [Akira Yuzai](https://github.com/yuzaiakira), it combines vintage com
 | JavaScript (ES modules) | Content, navigation, and interaction logic |
 | CSS | Responsive layout, design tokens, themes, and motion |
 | SVG and Canvas | Original pixel illustrations and PNG export |
-| View Transition API | Progressive page transitions with a CSS fallback |
+| CSS and React state | Two-stage page transitions without browser-specific APIs |
 | Node.js test runner | Content and routing tests |
 | Playwright / Chromium | Browser interaction and responsive-layout tests |
 | GitHub Actions / Pages | Automated build, verification, and static hosting |
@@ -121,6 +121,7 @@ retrofolio/
 │   ├── content.js
 │   ├── main.jsx
 │   ├── routes.js
+│   ├── usePageTransition.js
 │   ├── PixelArt.jsx
 │   ├── Editorial.jsx
 │   ├── styles.css
@@ -137,7 +138,7 @@ retrofolio/
 
 ## Accessibility and performance
 
-Motion is optional and respects the operating system's reduced-motion preference. Native page transitions are progressively enhanced with a CSS fallback. The website avoids external font downloads, tracking scripts, and animation libraries. Pixel painting and palette experiments run locally in the browser.
+Motion is optional and respects the operating system's reduced-motion preference. Page navigation uses a visible 260 ms exit followed by a 540 ms entrance, driven by React state and CSS animation events, with bounded recovery timers. Reduced-motion navigation is immediate. The website avoids external font downloads, tracking scripts, and animation libraries. Pixel painting and palette experiments run locally in the browser.
 
 The template includes homepage search and social-sharing metadata. Its hash-based routes are client-side views rather than independently prerendered pages, so search engines may not index individual articles and projects separately.
 

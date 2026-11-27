@@ -29,26 +29,19 @@ body{transition:background-color .25s ease,color .25s ease}
 .revealed{animation:section-enter .5s var(--motion-ease) backwards}
 .page-heading h1{animation:editorial-rise .45s var(--motion-ease) backwards}
 .page-heading .lede{animation:editorial-rise .5s var(--motion-ease) 70ms backwards}
-.main{animation:route-fallback-in .38s var(--motion-ease) backwards}
-@supports(view-transition-name:route-content){
-  .main{view-transition-name:route-content}
-  html:active-view-transition .main,html:active-view-transition .page-heading h1,html:active-view-transition .page-heading .lede{animation:none}
-  ::view-transition{pointer-events:none}
-  ::view-transition-group(root),::view-transition-group(route-content){animation:none}
-  ::view-transition-old(root){display:none}
-  ::view-transition-new(root){animation:none}
-  ::view-transition-image-pair(route-content){isolation:isolate}
-  ::view-transition-old(route-content){animation:route-leave 180ms ease-in both;mix-blend-mode:normal}
-  ::view-transition-new(route-content){animation:route-arrive 380ms var(--motion-ease) 80ms both;mix-blend-mode:normal}
-}
+.main{animation:none}
+.main[data-transition=exiting]{animation:route-exit 260ms cubic-bezier(.4,0,.7,1) both}
+.main[data-transition=entering]{animation:route-enter 540ms cubic-bezier(.16,.85,.25,1) both}
+/* The header and footer remain stationary while the content changes. */
+.main[data-transition=exiting] .page-heading h1,.main[data-transition=exiting] .page-heading .lede,
+.main[data-transition=entering] .page-heading h1,.main[data-transition=entering] .page-heading .lede{animation:none}
 @keyframes headline-reveal{from{opacity:0;transform:translateY(.88em);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
 @keyframes editorial-rise{from{opacity:.15;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes boot-in{from{opacity:.35}to{opacity:1}}
 @keyframes machine-arrive{from{transform:translateY(8px) scale(.96)}to{transform:none}}
 @keyframes pixel-spark{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.75;transform:scale(1)}}
-@keyframes route-fallback-in{from{opacity:.3;transform:translateY(9px)}to{opacity:1;transform:none}}
-@keyframes route-leave{to{opacity:0;transform:translateY(-8px)}}
-@keyframes route-arrive{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+@keyframes route-exit{from{opacity:1;transform:translateY(0)}to{opacity:.08;transform:translateY(-24px)}}
+@keyframes route-enter{from{opacity:.08;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 @media(hover:hover) and (pointer:fine){
   .header nav a:hover::after{transform:scaleX(1)}
   .boot-button:hover span{transform:rotate(-90deg)}
@@ -60,10 +53,9 @@ body{transition:background-color .25s ease,color .25s ease}
 @media(max-width:639px){.hero .headline-line{padding-right:0}.boot-button{width:100%}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  ::view-transition-old(root),::view-transition-new(root),::view-transition-old(route-content),::view-transition-new(route-content){animation:none!important}
   .pixel-spark{display:none}
 }
-@media print{*,*::before,*::after{animation:none!important;transition:none!important}.boot-button{display:none}.main{view-transition-name:none}}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}.boot-button{display:none}}
 
 /* Personal credit and responsive wordmark. */
 .copyright a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.copyright a:hover{color:var(--accent)}

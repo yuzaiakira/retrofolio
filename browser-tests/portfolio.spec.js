@@ -79,13 +79,44 @@ test('motion navigation supports history and rapid hash changes',async({page})=>
   await expect(page.locator('main')).toHaveAttribute('data-route','/contact');
   await expect(page.locator('main')).toHaveCSS('animation-name','none');
 });
-test('navigation fallback without View Transition API',async({page})=>{
-  await page.addInitScript(()=>{Object.defineProperty(document,'startViewTransition',{value:undefined,configurable:true})});
-  await page.goto('/#/');
-  await page.getByRole('link',{name:'Explore my work'}).click();
-  await expect(page.locator('main')).toHaveAttribute('data-route','/works');
-  await expect(page.locator('main')).toHaveCSS('animation-name','route-fallback-in');
-});
+for(const width of [390,1280]){
+  test('visible exit and entrance animations at '+width,async({page})=>{
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    // Verify the exact same behavior without a browser View Transition API.
+    await page.addInitScript(()=>{Object.defineProperty(document,'startViewTransition',{value:undefined,configurable:true})});
+    await page.goto('/#/works');
+    await expect(page.locator('main')).toHaveAttribute('data-transition','idle');
+    await page.evaluate(()=>{
+      window.routeMotion=[];
+      for(const type of ['animationstart','animationend'])document.addEventListener(type,e=>{
+        if(e.target.matches('main')&&['route-exit','route-enter'].includes(e.animationName))window.routeMotion.push({type,name:e.animationName,route:e.target.dataset.route,time:performance.now(),duration:e.elapsedTime});
+      });
+    });
+    if(width<900)await page.getByRole('button',{name:'Menu'}).click();
+    await page.getByRole('navigation').getByRole('link',{name:'Journal'}).click();
+    await expect(page.locator('main')).toHaveAttribute('data-transition','exiting');
+    await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+    await expect(page.locator('main')).toHaveCSS('animation-duration','0.26s');
+    await page.waitForFunction(()=>{const main=document.querySelector('main');const opacity=Number(getComputedStyle(main).opacity);return main.dataset.transition==='exiting'&&opacity<.85&&opacity>.08});
+    await expect(page.locator('main')).toHaveAttribute('data-route','/journal');
+    await expect(page.locator('main')).toHaveAttribute('data-transition','entering');
+    await expect(page.locator('main')).toHaveCSS('animation-duration','0.54s');
+    await page.waitForFunction(()=>{const main=document.querySelector('main');const opacity=Number(getComputedStyle(main).opacity);return main.dataset.transition==='entering'&&opacity<.9&&opacity>.08});
+    await expect(page.locator('main')).toHaveAttribute('data-transition','idle');
+    await expect(page.locator('main')).toHaveCSS('opacity','1');
+    const events=await page.evaluate(()=>window.routeMotion);
+    expect(events.map(e=>[e.type,e.name,e.route])).toEqual([['animationstart','route-exit','/works'],['animationend','route-exit','/works'],['animationstart','route-enter','/journal'],['animationend','route-enter','/journal']]);
+    expect(events[1].duration).toBeCloseTo(.26,2);
+    expect(events[3].duration).toBeCloseTo(.54,2);
+    expect(events[3].time-events[0].time).toBeGreaterThan(650);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.evaluate(()=>{location.hash='/about'});
+    await expect(page.locator('main')).toHaveAttribute('data-route','/about');
+    await expect(page.locator('main')).toHaveAttribute('data-transition','idle');
+    await expect(page.locator('main')).toHaveCSS('animation-name','none');
+  });
+}
 
 test('personal wordmark and linked footer credit',async({page})=>{
   await page.setViewportSize({width:320,height:800});
