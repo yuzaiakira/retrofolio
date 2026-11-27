@@ -141,7 +141,23 @@ test('command palette keyboard navigation and persisted five themes',async({page
 });
 test('expanded lab supports painting history, Pong, terminal and sequencer',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/lab');const cell=page.getByRole('button',{name:'Paint row 1, column 1',exact:true});
- await cell.click();await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(cell).not.toHaveCSS('background-color','rgb(164, 93, 67)');await page.getByRole('button',{name:'Redo',exact:true}).click();await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');
+ await cell.click();
+ await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');
+ const second=page.getByRole('button',{name:'Paint row 1, column 2',exact:true});
+ await second.click();
+ await expect(second).toHaveCSS('background-color','rgb(164, 93, 67)');
+ const undo=page.getByRole('button',{name:'Undo',exact:true}),redo=page.getByRole('button',{name:'Redo',exact:true});
+ await undo.click();
+ await expect(second).not.toHaveCSS('background-color','rgb(164, 93, 67)');
+ await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');
+ await undo.click();
+ await expect(cell).not.toHaveCSS('background-color','rgb(164, 93, 67)');
+ await redo.click();
+ await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');
+ await expect(second).not.toHaveCSS('background-color','rgb(164, 93, 67)');
+ await redo.click();
+ await expect(second).toHaveCSS('background-color','rgb(164, 93, 67)');
+ await expect(redo).toBeDisabled();
  await page.getByRole('button',{name:'Play Pong'}).click();await expect(page.getByRole('button',{name:'Pause',exact:true})).toBeVisible();await page.getByRole('button',{name:'Pause',exact:true}).click();
  await page.getByRole('textbox',{name:'Terminal command'}).fill('whoami');await page.getByRole('button',{name:'Run',exact:true}).click();await expect(page.getByRole('log')).toContainText('Akira Yuzai');
  await page.getByRole('combobox',{name:'Note 1',exact:true}).selectOption('5');await expect(page.getByRole('combobox',{name:'Note 1',exact:true})).toHaveValue('5');

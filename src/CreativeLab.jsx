@@ -16,7 +16,16 @@ export function PixelEditor(){
  function keyboardPaint(i){const prev=data.current;edit(i);if(prev.some((v,j)=>v!==data.current[j]))remember(prev)}
  function clear(){if(data.current.some(Boolean)){remember(data.current);apply(Array(size*size).fill(''))}}
  function resize(n){if(n===size)return;setSize(n);setUndo([]);setRedo([]);apply(Array(n*n).fill(''))}
- function history(back){const list=back?undo:redo;if(!list.length)return;const previous=list[list.length-1];if(back){setUndo(list.slice(0,-1));setRedo(h=>[...h,data.current])}else{setRedo(list.slice(0,-1));setUndo(h=>[...h,data.current])}apply(previous)}
+ function history(back){
+  const list=back?undo:redo;
+  if(!list.length)return;
+  // Capture the current immutable drawing before applying the destination.
+  // React may run functional state updaters after apply() changes the ref.
+  const current=data.current, destination=list[list.length-1];
+  if(back){setUndo(list.slice(0,-1));setRedo(h=>[...h,current])}
+  else{setRedo(list.slice(0,-1));setUndo(h=>[...h.slice(-29),current])}
+  apply(destination);
+ }
  function download(){const canvas=document.createElement('canvas');canvas.width=canvas.height=size*16;const ctx=canvas.getContext('2d');data.current.forEach((p,i)=>{if(p){ctx.fillStyle=p;ctx.fillRect(i%size*16,Math.floor(i/size)*16,16,16)}});const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='retrofolio-pixel-art.png';a.click()}
  return <section className="lab-panel advanced-pixel"><div><p className="eyebrow">Experiment 001 / Drawing</p><h2>Pixel pad</h2><p>Draw with a pointer, touch or keyboard. Switch tools, undo a stroke, and export your sprite.</p><div className="palette" aria-label="Paint colors">{colors.map(c=><button key={c||'eraser'} style={{background:c||'transparent'}} aria-label={c?'Color '+c:'Eraser'} aria-pressed={color===c} onClick={()=>setColor(c)}>{!c?'×':''}</button>)}</div><div className="filter-buttons lab-tools"><button aria-pressed={tool==='pencil'} onClick={()=>setTool('pencil')}>Pencil</button><button aria-pressed={tool==='fill'} onClick={()=>setTool('fill')}>Fill</button><button disabled={!undo.length} onClick={()=>history(true)}>Undo</button><button disabled={!redo.length} onClick={()=>history(false)}>Redo</button></div><label className="lab-select">Canvas size (clears drawing)<select value={size} onChange={e=>resize(Number(e.target.value))}><option value="8">8 × 8</option><option value="16">16 × 16</option></select></label><div className="actions"><button className="button" onClick={clear}>Clear</button><button className="button primary" onClick={download}>Save PNG ↓</button></div></div><div className="pixel-grid" ref={grid} style={{gridTemplateColumns:'repeat('+size+',1fr)'}} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>{pixels.map((p,i)=><button key={i} style={{background:p||'var(--canvas)'}} aria-label={'Paint row '+(Math.floor(i/size)+1)+', column '+(i%size+1)} onClick={e=>{if(e.detail===0)keyboardPaint(i)}}/>)}</div></section>
 }
