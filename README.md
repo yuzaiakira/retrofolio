@@ -16,16 +16,18 @@ Created by [Akira Yuzai](https://github.com/yuzaiakira), it combines vintage com
 - **Responsive, mobile-first portfolio:** flexible layouts for phones, tablets, laptops, and desktop displays.
 - **Retro pixel-art design:** original SVG illustrations, paper and graphite palettes, editorial typography, and hard-edged UI details.
 - **Animated interface:** staggered headline reveals, page transitions, scroll animations, interactive project cards, and replayable workstation startup.
-- **Light and dark themes:** system preference on first visit, with a persistent manual theme setting.
+- **Five retro themes:** Classic Paper, Graphite, Game Boy, Amber CRT and Vintage Macintosh; persistent selection.
 - **Project showcase:** searchable, filterable projects with detailed case studies, technology tags, repository links, and project navigation.
 - **Developer journal:** searchable articles, category filters, reading progress, and article navigation.
-- **Interactive creative coding lab:** pixel-art painter with PNG export and a retro color palette explorer.
+- **Interactive creative coding lab:** advanced pixel painter, palette explorer, Pong, safe simulated terminal and an original chiptune sequencer.
 - **Printable resume:** project-based resume with browser print and PDF export.
 - **Accessibility-aware UI:** keyboard navigation, visible focus states, semantic markup, and reduced-motion support.
 - **Static deployment:** React, Vite, CSS, and GitHub Actions; no backend, database, external fonts, analytics, or API keys required.
 - **Open source:** MIT-licensed source code that can be customized for another personal portfolio.
 
 ## Pages
+
+The home page includes a public GitHub activity snapshot. Press Ctrl/Cmd+K (or use Search site) to find pages, projects, articles and themes.
 
 | Page | Route | Description |
 | --- | --- | --- |
@@ -34,7 +36,7 @@ Created by [Akira Yuzai](https://github.com/yuzaiakira), it combines vintage com
 | Project details | `#/works/:slug` | Project case study, technical stack, and source |
 | Journal | `#/journal` | Searchable developer articles |
 | Article details | `#/journal/:slug` | Article content and table of contents |
-| Lab | `#/lab` | Pixel painter and color palette experiments |
+| Lab | `#/lab` | Pixel editor, palettes, Pong, terminal and chiptune sequencer |
 | About | `#/about` | Personal introduction and development approach |
 | Contact | `#/contact` | Public profile links and contact FAQ |
 | Resume | `#/resume` | Printable project-based resume |
@@ -157,3 +159,7 @@ The included project illustrations are conceptual artwork, not screenshots. Pers
 [Akira Yuzai](https://github.com/yuzaiakira) — software development, developer tools, web applications, and creative technology.
 
 Made with ♥️ and a little ☕ by [Akira](https://github.com/yuzaiakira).
+
+## Public GitHub activity
+
+Run `npm run snapshot:github` before building to generate a static public-only activity snapshot for the GitHub profile in `src/content.js`. GitHub Actions refreshes it at deployment and daily. No visitor-side API calls or tokens are needed. Public push events are an observed sample, not the official contribution graph; API limits and unavailable data are explicitly shown. The terminal is a simulation, and the audio sequencer only starts on user interaction.

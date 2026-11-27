@@ -129,3 +129,26 @@ test('personal wordmark and linked footer credit',async({page})=>{
   await expect(page.locator('footer .copyright a')).toHaveAttribute('target','_blank');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
 });
+
+test('command palette keyboard navigation and persisted five themes',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/');
+ await page.getByRole('button',{name:'Search site'}).click();const dialog=page.getByRole('dialog',{name:'Search site'});await expect(dialog).toBeVisible();
+ await dialog.getByRole('searchbox').fill('kourosh');await dialog.getByRole('searchbox').press('Enter');await expect(page.locator('main')).toHaveAttribute('data-route','/works/kourosh-py');
+ await page.keyboard.press('Control+k');await expect(dialog).toBeVisible();await dialog.getByRole('searchbox').fill('amber');await dialog.getByRole('searchbox').press('Enter');await expect(page.locator('html')).toHaveAttribute('data-theme','amber');
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','amber');
+ for(const theme of ['gameboy','macintosh','light','dark']){await page.getByLabel('Theme',{exact:true}).selectOption(theme);await expect(page.locator('html')).toHaveAttribute('data-theme',theme)}
+ await page.getByRole('button',{name:'Search site'}).click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();
+});
+test('expanded lab supports painting history, Pong, terminal and sequencer',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/lab');const cell=page.getByRole('button',{name:'Paint row 1, column 1',exact:true});
+ await cell.click();await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');await page.getByRole('button',{name:'Undo',exact:true}).click();await expect(cell).not.toHaveCSS('background-color','rgb(164, 93, 67)');await page.getByRole('button',{name:'Redo',exact:true}).click();await expect(cell).toHaveCSS('background-color','rgb(164, 93, 67)');
+ await page.getByRole('button',{name:'Play Pong'}).click();await expect(page.getByRole('button',{name:'Pause',exact:true})).toBeVisible();await page.getByRole('button',{name:'Pause',exact:true}).click();
+ await page.getByRole('textbox',{name:'Terminal command'}).fill('whoami');await page.getByRole('button',{name:'Run',exact:true}).click();await expect(page.getByRole('log')).toContainText('Akira Yuzai');
+ await page.getByRole('combobox',{name:'Note 1',exact:true}).selectOption('5');await expect(page.getByRole('combobox',{name:'Note 1',exact:true})).toHaveValue('5');
+ await page.getByRole('button',{name:'Play chiptune'}).click();await expect(page.getByRole('button',{name:'Stop chiptune'})).toBeVisible();await page.getByRole('button',{name:'Stop chiptune'}).click();
+});
+test('activity panel distinguishes a real snapshot from unavailable data',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2026-01-01T00:00:00Z',publicRepos:3,stars:2,followers:1,languages:[{name:'Rust',count:1}],days:[{date:'2026-01-01',count:1}],activityAvailable:true,commits:[],partial:true}}));
+ await page.goto('/#/');await expect(page.locator('.activity-panel')).toContainText('Public repositories');await expect(page.locator('.activity-panel')).toContainText('Observed push events only');await expect(page.locator('.activity-panel')).toContainText('Rust');
+ await page.unroute('**/github-activity.json');await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'unavailable'}}));await page.reload();await expect(page.locator('.activity-panel')).toContainText('snapshot is unavailable');
+});
