@@ -38,3 +38,7 @@ Public project descriptions are based on the linked repositories. Pixel illustra
 ## Editorial edition
 
 The expanded portfolio includes an index strip, focus areas, article categories, case-study contents and next-entry links, a palette explorer, contact FAQ, and restrained route/section animation. Motion respects reduced-motion preferences. Journal entries are editorial starter copy, not verified historical publications.
+
+## Motion edition
+
+The home headline uses staggered, clipped typography reveals. The workstation has a replayable startup animation. Hash navigation progressively uses native View Transitions with an immediate CSS entrance fallback; browser history and direct links are preserved. Motion is disabled for reduced-motion preferences. Browser tests exercise the motion states, fallback, history, and rapid navigation.

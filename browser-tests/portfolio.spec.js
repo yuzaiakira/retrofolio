@@ -43,3 +43,46 @@ test('lab and accessible article contents',async({page})=>{
   await page.getByRole('link',{name:'Continue reading'}).click();
   await expect(page.getByRole('heading',{level:1})).not.toContainText('A small case for static websites');
 });
+
+test('animated headline and replayable workstation, with reduced-motion support',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/#/');
+  const words=page.locator('.headline-word');
+  await expect(words).toHaveCount(3);
+  await expect(words.first()).toHaveCSS('animation-name','headline-reveal');
+  await expect(words.nth(1)).toHaveCSS('animation-delay','0.225s');
+  const scene=page.locator('.workstation-scene');
+  const oldScene=await scene.elementHandle();
+  await page.getByRole('button',{name:'Replay startup'}).click();
+  await expect.poll(()=>oldScene.evaluate(el=>el.isConnected)).toBe(false);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(words.first()).toHaveCSS('animation-name','none');
+  await expect(scene).toHaveCSS('animation-name','none');
+});
+test('motion navigation supports history and rapid hash changes',async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/#/');
+  await page.getByRole('navigation').getByRole('link',{name:'Works'}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+  await expect(page.locator('main')).toBeFocused();
+  await page.getByRole('navigation').getByRole('link',{name:'Journal'}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-route','/journal');
+  await page.goBack();
+  await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+  await page.evaluate(()=>{location.hash='/lab';setTimeout(()=>{location.hash='/about'},20)});
+  await expect(page.locator('main')).toHaveAttribute('data-route','/about');
+  await expect(page.getByRole('heading',{name:'Akira Yuzai.'})).toBeVisible();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.getByRole('navigation').getByRole('link',{name:'Contact'}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-route','/contact');
+  await expect(page.locator('main')).toHaveCSS('animation-name','none');
+});
+test('navigation fallback without View Transition API',async({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(document,'startViewTransition',{value:undefined,configurable:true})});
+  await page.goto('/#/');
+  await page.getByRole('link',{name:'Explore my work'}).click();
+  await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+  await expect(page.locator('main')).toHaveCSS('animation-name','route-fallback-in');
+});

@@ -1,0 +1,66 @@
+/* Motion is progressive enhancement. Navigation never depends on animation. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1);--motion-duration:420ms}
+body{transition:background-color .25s ease,color .25s ease}
+.hero-grid>div{animation:none}
+.animated-headline{position:relative;line-height:.96!important}
+.headline-line{display:block;position:relative;white-space:nowrap;overflow:clip;padding:.09em .025em .09em 0;margin:-.09em 0}
+.headline-word{display:inline-block;animation:headline-reveal .72s var(--motion-ease) backwards;animation-delay:calc(90ms + var(--word-index)*135ms)}
+.headline-space{position:absolute;width:0;overflow:hidden}
+.hero .intro-name,.hero .lede,.hero .actions{animation:editorial-rise .6s var(--motion-ease) backwards}
+.hero .lede{animation-delay:460ms}.hero .actions{animation-delay:540ms}
+.hero-figure{animation:editorial-rise .75s var(--motion-ease) 180ms backwards}
+.workstation-scene{position:relative;animation:boot-in .85s var(--motion-ease) backwards}
+.workstation-scene svg{animation:machine-arrive .85s var(--motion-ease) backwards}
+.pixel-spark{position:absolute;width:5px;height:5px;background:var(--accent);box-shadow:5px 0 var(--accent),-5px 0 var(--accent),0 5px var(--accent),0 -5px var(--accent);opacity:0;pointer-events:none;animation:pixel-spark 1s steps(4,end) .45s 2}
+.spark-one{top:14%;right:13%}.spark-two{bottom:23%;left:10%;animation-delay:.9s}
+.boot-button{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 10px;padding:5px 12px;min-height:44px;background:transparent;border:1px solid var(--line);font:.7rem var(--mono);color:var(--muted)}
+.boot-button span{display:inline-block;transition:transform .35s var(--motion-ease)}
+.header nav a{position:relative;text-decoration:none}
+.header nav a::after{content:'';position:absolute;bottom:5px;left:8px;right:8px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--motion-ease)}
+.header nav a[aria-current=page]{text-decoration:none}
+.header nav a[aria-current=page]::after,.header nav a:focus-visible::after{transform:scaleX(1)}
+.button,.theme-toggle,.menu-toggle,.filter-buttons button,.index-item,.focus-card,.arrow,.boot-button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--motion-ease),box-shadow .2s var(--motion-ease)}
+.button:active,.theme-toggle:active,.menu-toggle:active,.filter-buttons button:active,.boot-button:active{transform:translate(1px,1px);box-shadow:none}
+.index-item>span:last-child,.arrow,.card-links a span{transition:transform .2s var(--motion-ease)}
+.project-art::after{content:'';position:absolute;inset:0;border:4px solid transparent;transition:border-color .25s ease;pointer-events:none}
+.project-card:focus-within .project-art::after{border-color:var(--accent)}
+.section-head{position:relative}
+.section-head h2::after{content:'';display:block;width:24px;height:2px;margin-top:8px;background:var(--accent);transition:width .25s var(--motion-ease)}
+.revealed{animation:section-enter .5s var(--motion-ease) backwards}
+.page-heading h1{animation:editorial-rise .45s var(--motion-ease) backwards}
+.page-heading .lede{animation:editorial-rise .5s var(--motion-ease) 70ms backwards}
+.main{animation:route-fallback-in .38s var(--motion-ease) backwards}
+@supports(view-transition-name:route-content){
+  .main{view-transition-name:route-content}
+  html:active-view-transition .main,html:active-view-transition .page-heading h1,html:active-view-transition .page-heading .lede{animation:none}
+  ::view-transition{pointer-events:none}
+  ::view-transition-group(root),::view-transition-group(route-content){animation:none}
+  ::view-transition-old(root){display:none}
+  ::view-transition-new(root){animation:none}
+  ::view-transition-image-pair(route-content){isolation:isolate}
+  ::view-transition-old(route-content){animation:route-leave 180ms ease-in both;mix-blend-mode:normal}
+  ::view-transition-new(route-content){animation:route-arrive 380ms var(--motion-ease) 80ms both;mix-blend-mode:normal}
+}
+@keyframes headline-reveal{from{opacity:0;transform:translateY(.88em);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes editorial-rise{from{opacity:.15;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes boot-in{from{opacity:.35}to{opacity:1}}
+@keyframes machine-arrive{from{transform:translateY(8px) scale(.96)}to{transform:none}}
+@keyframes pixel-spark{0%,100%{opacity:0;transform:scale(.6)}45%{opacity:.75;transform:scale(1)}}
+@keyframes route-fallback-in{from{opacity:.3;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes route-leave{to{opacity:0;transform:translateY(-8px)}}
+@keyframes route-arrive{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+  .header nav a:hover::after{transform:scaleX(1)}
+  .boot-button:hover span{transform:rotate(-90deg)}
+  .index-item:hover>span:last-child,.arrow:hover{transform:translateX(3px)}
+  .focus-card:hover{transform:translateY(-3px);box-shadow:4px 4px 0 var(--shadow)}
+  .project-card:hover .project-art::after{border-color:var(--accent)}
+  .section:hover .section-head h2::after{width:42px}
+}
+@media(max-width:639px){.hero .headline-line{padding-right:0}.boot-button{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  ::view-transition-old(root),::view-transition-new(root),::view-transition-old(route-content),::view-transition-new(route-content){animation:none!important}
+  .pixel-spark{display:none}
+}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}.boot-button{display:none}.main{view-transition-name:none}}

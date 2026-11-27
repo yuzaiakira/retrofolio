@@ -1,7 +1,15 @@
 import React,{useEffect,useState} from 'react';
 import PixelArt from './PixelArt.jsx';
 
-export function Workstation(){return <div className="workstation"><PixelArt/><div className="machine-status"><span className="status-light" aria-hidden="true"/><span>SYSTEM READY</span><span className="terminal-cursor" aria-hidden="true">_</span></div></div>}
+export function AnimatedHeadline(){return <h1 className="animated-headline" aria-label="THINK. CODE. CREATE.">{['THINK.','CODE.','CREATE.'].map((word,i)=><span className={'headline-line '+(i===2?'accent':'')} key={word} style={{'--word-index':i}}><span className="headline-word">{word}</span>{i<2&&<span className="headline-space"> </span>}</span>)}</h1>}
+export function Workstation(){
+  const [boot,setBoot]=useState(0);
+  return <div className="workstation">
+    <div key={boot} className="workstation-scene"><PixelArt/><span className="pixel-spark spark-one" aria-hidden="true"/><span className="pixel-spark spark-two" aria-hidden="true"/></div>
+    <div className="machine-status"><span className="status-light" aria-hidden="true"/><span>SYSTEM READY</span><span key={boot} className="terminal-cursor" aria-hidden="true">_</span></div>
+    <button className="boot-button" onClick={()=>setBoot(n=>n+1)}><span aria-hidden="true">↻</span> Replay startup</button>
+  </div>
+}
 export function ReadingProgress({path}){const [progress,setProgress]=useState(0);useEffect(()=>{let frame=0;function update(){frame=0;const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)}function schedule(){if(!frame)frame=requestAnimationFrame(update)}update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}},[path]);return <div className="reading-progress" aria-hidden="true" style={{transform:'scaleX('+progress+')'}}/>}
 export function useReveal(ref,path){useEffect(()=>{if(!ref.current||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}})},{threshold:.08});ref.current.querySelectorAll('.section,.project-card,.article-row,.focus-card,.lab-panel,.archive-note,.contact-banner,.detail-section,.next-entry').forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight)observer.observe(el)});return()=>observer.disconnect()},[ref,path])}
 export function CopyButton({value,label='Copy'}){const [status,setStatus]=useState('');async function copy(){try{await navigator.clipboard.writeText(value);setStatus('Copied to clipboard.')}catch{setStatus('Copy unavailable. Select the displayed value manually.')}}return <span className="copy-control"><button className="button" onClick={copy}>{label}</button><span className="copy-status" role="status">{status}</span></span>}
