@@ -34,3 +34,7 @@ No external fonts, analytics, backend, or API keys are required. The contact pag
 ## Content
 
 Public project descriptions are based on the linked repositories. Pixel illustrations are conceptual artwork, not screenshots. Review all personal copy before publishing. 
+
+## Editorial edition
+
+The expanded portfolio includes an index strip, focus areas, article categories, case-study contents and next-entry links, a palette explorer, contact FAQ, and restrained route/section animation. Motion respects reduced-motion preferences. Journal entries are editorial starter copy, not verified historical publications.
