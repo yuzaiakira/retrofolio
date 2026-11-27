@@ -1,7 +1,7 @@
 {
   "name": "retrofolio",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,5 +20,28 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "description": "A responsive React developer portfolio template with retro pixel art, editorial design, dark mode and GitHub Pages deployment.",
+  "license": "MIT",
+  "author": "Akira Yuzai",
+  "homepage": "https://yuzaiakira.github.io/retrofolio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuzaiakira/retrofolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yuzaiakira/retrofolio/issues"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "developer-portfolio",
+    "portfolio-template",
+    "personal-website",
+    "retro",
+    "pixel-art",
+    "responsive-design",
+    "github-pages",
+    "dark-mode"
+  ]
 }

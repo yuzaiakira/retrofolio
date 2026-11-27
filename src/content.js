@@ -1,6 +1,5 @@
 export const profile = {
   name: 'Akira Yuzai',
-  handle: '0xAKIRA_',
   github: 'https://github.com/yuzaiakira',
   intro: 'Software developer exploring the intersection of practical engineering and creative technology.',
   interests: ['Rust', 'Python', 'JavaScript', 'React', 'Web development', 'Developer tools', 'Game technology', 'Open source'],

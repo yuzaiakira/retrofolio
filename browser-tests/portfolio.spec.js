@@ -86,3 +86,15 @@ test('navigation fallback without View Transition API',async({page})=>{
   await expect(page.locator('main')).toHaveAttribute('data-route','/works');
   await expect(page.locator('main')).toHaveCSS('animation-name','route-fallback-in');
 });
+
+test('personal wordmark and linked footer credit',async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/#/');
+  await expect(page.locator('header .brand')).toHaveText('Akira Yuzai');
+  await expect(page.locator('footer .brand')).toHaveText('Akira Yuzai');
+  await expect(page.locator('footer .copyright')).toContainText('Made with ♥️ and a little ☕ by Akira.');
+  await expect(page.locator('footer .copyright a')).toHaveAttribute('href','https://github.com/yuzaiakira');
+  await expect(page.locator('footer .copyright a')).toHaveAttribute('target','_blank');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+});

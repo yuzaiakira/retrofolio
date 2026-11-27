@@ -1,44 +1,158 @@
-# Retrofolio
+# Retrofolio — Retro React Developer Portfolio Template
 
-A React developer portfolio for Akira Yuzai, inspired by vintage computer journals and pixel art. English-only, responsive, accessible, and designed for static hosting.
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Build and deploy portfolio](https://github.com/yuzaiakira/retrofolio/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/yuzaiakira/retrofolio/actions/workflows/pages.yml)
+
+**Retrofolio** is a free, open-source, responsive React developer portfolio template with a retro editorial aesthetic, original pixel art, animated typography, dark mode, and GitHub Pages deployment.
+
+Created by [Akira Yuzai](https://github.com/yuzaiakira), it combines vintage computing and minimalist developer-journal design with modern, familiar navigation. Use it as a personal website, software engineer portfolio, programmer resume, project showcase, or creative coding blog.
+
+**[Live demo — Retrofolio](https://yuzaiakira.github.io/retrofolio/)** · [Source code](https://github.com/yuzaiakira/retrofolio) · [Report an issue](https://github.com/yuzaiakira/retrofolio/issues)
+
+## Features
+
+- **Responsive, mobile-first portfolio:** flexible layouts for phones, tablets, laptops, and desktop displays.
+- **Retro pixel-art design:** original SVG illustrations, paper and graphite palettes, editorial typography, and hard-edged UI details.
+- **Animated interface:** staggered headline reveals, page transitions, scroll animations, interactive project cards, and replayable workstation startup.
+- **Light and dark themes:** system preference on first visit, with a persistent manual theme setting.
+- **Project showcase:** searchable, filterable projects with detailed case studies, technology tags, repository links, and project navigation.
+- **Developer journal:** searchable articles, category filters, reading progress, and article navigation.
+- **Interactive creative coding lab:** pixel-art painter with PNG export and a retro color palette explorer.
+- **Printable resume:** project-based resume with browser print and PDF export.
+- **Accessibility-aware UI:** keyboard navigation, visible focus states, semantic markup, and reduced-motion support.
+- **Static deployment:** React, Vite, CSS, and GitHub Actions; no backend, database, external fonts, analytics, or API keys required.
+- **Open source:** MIT-licensed source code that can be customized for another personal portfolio.
 
 ## Pages
 
-Home, Works with search and category filters, project detail pages, Journal with search and article pages, Lab with a working pixel painter and PNG export, About, Contact, printable Resume, and a not-found page.
+| Page | Route | Description |
+| --- | --- | --- |
+| Home | `#/` | Developer introduction, selected projects, focus areas, and journal |
+| Works | `#/works` | Searchable project archive |
+| Project details | `#/works/:slug` | Project case study, technical stack, and source |
+| Journal | `#/journal` | Searchable developer articles |
+| Article details | `#/journal/:slug` | Article content and table of contents |
+| Lab | `#/lab` | Pixel painter and color palette experiments |
+| About | `#/about` | Personal introduction and development approach |
+| Contact | `#/contact` | Public profile links and contact FAQ |
+| Resume | `#/resume` | Printable project-based resume |
+| Not found | Unknown hash route | Friendly recovery navigation |
 
-## Development
+## Technology stack
 
-Requires Node.js 22+.
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interface |
+| Vite | Development server and production bundling |
+| JavaScript (ES modules) | Content, navigation, and interaction logic |
+| CSS | Responsive layout, design tokens, themes, and motion |
+| SVG and Canvas | Original pixel illustrations and PNG export |
+| View Transition API | Progressive page transitions with a CSS fallback |
+| Node.js test runner | Content and routing tests |
+| Playwright / Chromium | Browser interaction and responsive-layout tests |
+| GitHub Actions / Pages | Automated build, verification, and static hosting |
 
-```sh
+## Getting started
+
+Requirements: Node.js 22 or newer and npm.
+
+```bash
+git clone https://github.com/yuzaiakira/retrofolio.git
+cd retrofolio
 npm install
 npm run dev
-npm test
+```
+
+Open the local address printed by Vite (normally `http://localhost:5173`).
+
+### Build and preview
+
+```bash
 npm run build
 npm run preview
 ```
 
-## GitHub Pages
+The production website is generated in `dist/`.
 
-In repository Settings > Pages, select GitHub Actions as the source. The included workflow builds and deploys on pushes to main (or manual dispatch). The expected address is https://yuzaiakira.github.io/retrofolio/. Hash routing and relative Vite assets allow deep links without server rewrites.
+### Testing
 
-## Customize
+```bash
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
 
-- Edit src/content.js for profile, public project links and journal entries.
-- Edit src/styles.css for themes, layout and typography.
-- Edit src/PixelArt.jsx for the original inline pixel illustrations.
-- Add verified contact links and full resume details when available. The included resume is project-based; journal entries are starter content and should be reviewed before publication.
+On Linux CI runners, use `npx playwright install --with-deps chromium` to install supported system dependencies. The browser suite covers five viewport widths (320, 390, 768, 1024, and 1440 pixels), navigation, project filters, theme persistence, lab interactions, animation, and reduced motion.
 
-No external fonts, analytics, backend, or API keys are required. The contact page links to public GitHub resources instead of a nonfunctional form. The pixel painter runs entirely in the browser.
+## Customize your portfolio
 
-## Content
+1. Edit [src/content.js](src/content.js) to replace the author name, biography, GitHub link, projects, skills, and journal entries.
+2. Update the design tokens and layout in [src/styles.css](src/styles.css) and [src/editorial.css](src/editorial.css).
+3. Adjust typography reveals and page animations in [src/motion.css](src/motion.css).
+4. Customize the pixel illustrations in [src/PixelArt.jsx](src/PixelArt.jsx) and interactive components in [src/Editorial.jsx](src/Editorial.jsx).
+5. Update [index.html](index.html), including the title, description, canonical URL, and social-sharing metadata, plus the favicon and deployment URLs for your own site.
+6. Review the starter journal entries, public project descriptions, and resume before publishing. Replace author-specific content and links with your own verified information.
 
-Public project descriptions are based on the linked repositories. Pixel illustrations are conceptual artwork, not screenshots. Review all personal copy before publishing. 
+## Deploy to GitHub Pages
 
-## Editorial edition
+Retrofolio is built for static hosting under a GitHub repository subpath.
 
-The expanded portfolio includes an index strip, focus areas, article categories, case-study contents and next-entry links, a palette explorer, contact FAQ, and restrained route/section animation. Motion respects reduced-motion preferences. Journal entries are editorial starter copy, not verified historical publications.
+1. Fork or clone the repository.
+2. Open **Settings → Pages** in your repository.
+3. Under **Build and deployment**, choose **GitHub Actions** as the source.
+4. Push your changes to `main`, or manually run the **Build and deploy portfolio** workflow from the Actions tab.
+5. After a successful deployment, open the Pages URL shown in the deployment details.
 
-## Motion edition
+The workflow installs dependencies, runs tests, creates a production build, and publishes the generated `dist/` directory. Hash routing and relative asset paths support direct links on GitHub Pages without custom server rewrite rules.
 
-The home headline uses staggered, clipped typography reveals. The workstation has a replayable startup animation. Hash navigation progressively uses native View Transitions with an immediate CSS entrance fallback; browser history and direct links are preserved. Motion is disabled for reduced-motion preferences. Browser tests exercise the motion states, fallback, history, and rapid navigation.
+Other static hosting services can serve the same production directory.
+
+## Project structure
+
+```text
+retrofolio/
+├── .github/workflows/pages.yml
+├── browser-tests/portfolio.spec.js
+├── public/favicon.svg
+├── src/
+│   ├── content.js
+│   ├── main.jsx
+│   ├── routes.js
+│   ├── PixelArt.jsx
+│   ├── Editorial.jsx
+│   ├── styles.css
+│   ├── editorial.css
+│   └── motion.css
+├── tests/content.test.js
+├── index.html
+├── package.json
+├── playwright.config.js
+├── vite.config.js
+├── LICENSE
+└── README.md
+```
+
+## Accessibility and performance
+
+Motion is optional and respects the operating system's reduced-motion preference. Native page transitions are progressively enhanced with a CSS fallback. The website avoids external font downloads, tracking scripts, and animation libraries. Pixel painting and palette experiments run locally in the browser.
+
+The template includes homepage search and social-sharing metadata. Its hash-based routes are client-side views rather than independently prerendered pages, so search engines may not index individual articles and projects separately.
+
+## Contributing
+
+Issues and focused pull requests are welcome. Describe the problem, reproduction steps, and expected behavior. Run the tests and production build before submitting changes.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Akira Yuzai. You may use, modify, and redistribute the software subject to the license notice requirements. Third-party dependencies retain their respective licenses.
+
+The included project illustrations are conceptual artwork, not screenshots. Personal content and sample journal articles should be reviewed before reuse.
+
+## Author
+
+[Akira Yuzai](https://github.com/yuzaiakira) — software development, developer tools, web applications, and creative technology.
+
+Made with ♥️ and a little ☕ by [Akira](https://github.com/yuzaiakira).

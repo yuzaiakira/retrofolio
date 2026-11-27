@@ -64,3 +64,7 @@ body{transition:background-color .25s ease,color .25s ease}
   .pixel-spark{display:none}
 }
 @media print{*,*::before,*::after{animation:none!important;transition:none!important}.boot-button{display:none}.main{view-transition-name:none}}
+
+/* Personal credit and responsive wordmark. */
+.copyright a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.copyright a:hover{color:var(--accent)}
+@media(max-width:359px){.header .brand{font-size:.92rem}.header .header-inner{gap:6px}}
