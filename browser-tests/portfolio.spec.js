@@ -163,8 +163,29 @@ test('expanded lab supports painting history, Pong, terminal and sequencer',asyn
  await page.getByRole('combobox',{name:'Note 1',exact:true}).selectOption('5');await expect(page.getByRole('combobox',{name:'Note 1',exact:true})).toHaveValue('5');
  await page.getByRole('button',{name:'Play chiptune'}).click();await expect(page.getByRole('button',{name:'Stop chiptune'})).toBeVisible();await page.getByRole('button',{name:'Stop chiptune'}).click();
 });
-test('activity panel distinguishes a real snapshot from unavailable data',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2026-01-01T00:00:00Z',publicRepos:3,stars:2,followers:1,languages:[{name:'Rust',count:1}],days:[{date:'2026-01-01',count:1}],activityAvailable:true,commits:[],partial:true}}));
- await page.goto('/#/');await expect(page.locator('.activity-panel')).toContainText('Public repositories');await expect(page.locator('.activity-panel')).toContainText('Observed push events only');await expect(page.locator('.activity-panel')).toContainText('Rust');
- await page.unroute('**/github-activity.json');await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'unavailable'}}));await page.reload();await expect(page.locator('.activity-panel')).toContainText('snapshot is unavailable');
+test('contribution calendar uses real daily counts, ranges and aligned weeks',async({page})=>{
+ await page.setViewportSize({width:320,height:800});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ const days=Array.from({length:365},(_,i)=>({date:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),count:i===364?12:i===363?3:0,level:i===364?4:i===363?2:0}));
+ await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[{name:'Rust',count:1}],calendar:{source:'github-public-profile',days,total:15,from:days[0].date,to:days.at(-1).date},commits:[],partial:false}}));
+ await page.goto('/#/');
+ const panel=page.locator('.contribution-panel');
+ await expect(panel.getByRole('heading',{name:'GitHub contributions'})).toBeVisible();
+ await expect(panel.locator('.calendar-total')).toContainText('15 contributions');
+ await expect(panel.locator('button.contribution-cell')).toHaveCount(365);
+ await expect(panel.locator('.calendar-detail')).toContainText('12 contributions');
+ await panel.getByRole('button',{name:'28 days',exact:true}).click();
+ await expect(panel.locator('button.contribution-cell')).toHaveCount(28);
+ await panel.locator('[data-date="2025-12-30"]').click();
+ await expect(panel.locator('.calendar-detail')).toContainText('3 contributions');
+ await panel.getByRole('button',{name:'90 days',exact:true}).click();
+ await expect(panel.locator('button.contribution-cell')).toHaveCount(90);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+ await expect(page.locator('.activity-panel')).toContainText('Rust');
+ await page.unroute('**/github-activity.json');
+ await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[],calendar:null,commits:[],partial:true}}));
+ await page.reload();await expect(panel).toContainText('calendar is unavailable');
+ await expect(panel.locator('button.contribution-cell')).toHaveCount(0);
+ await page.unroute('**/github-activity.json');await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'unavailable'}}));
+ await page.reload();await expect(page.locator('.activity-panel')).toContainText('snapshot is unavailable');
 });
