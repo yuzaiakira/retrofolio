@@ -1,13 +1,25 @@
 import React,{useEffect,useState} from 'react';
-import PixelArt from './PixelArt.jsx';
+import {Terminal} from './Terminal.jsx';
 
 export function AnimatedHeadline(){return <h1 className="animated-headline" aria-label="THINK. CODE. CREATE.">{['THINK.','CODE.','CREATE.'].map((word,i)=><span className={'headline-line '+(i===2?'accent':'')} key={word} style={{'--word-index':i}}><span className="headline-word">{word}</span>{i<2&&<span className="headline-space"> </span>}</span>)}</h1>}
 export function Workstation(){
   const [boot,setBoot]=useState(0);
-  return <div className="workstation">
-    <div key={boot} className="workstation-scene"><PixelArt/><span className="pixel-spark spark-one" aria-hidden="true"/><span className="pixel-spark spark-two" aria-hidden="true"/></div>
-    <div className="machine-status"><span className="status-light" aria-hidden="true"/><span>SYSTEM READY</span><span key={boot} className="terminal-cursor" aria-hidden="true">_</span></div>
-    <button className="boot-button" onClick={()=>setBoot(n=>n+1)}><span aria-hidden="true">↻</span> Replay startup</button>
+  return <div className="workstation crt-workstation">
+    <div className="crt-case">
+      <div className="crt-nameplate"><span>RETRO / 86</span><span>PERSONAL COMPUTER</span></div>
+      <div className="crt-bezel">
+        <div key={boot} className="workstation-scene crt-screen">
+          <Terminal variant="crt" inputLabel="Workstation command" />
+        </div>
+      </div>
+      <div className="crt-controls">
+        <div className="crt-vents" aria-hidden="true"><i/><i/><i/><i/><i/></div>
+        <div className="machine-status"><span className="status-light" aria-hidden="true"/><span>SYSTEM READY</span></div>
+        <button className="boot-button" onClick={()=>setBoot(n=>n+1)}><span aria-hidden="true">↻</span> Replay startup</button>
+      </div>
+    </div>
+    <div className="crt-stand" aria-hidden="true"><div/><div/></div>
+    <p className="crt-caption">Interactive terminal · Try <code>help</code> to explore.</p>
   </div>
 }
 export function ReadingProgress({path}){const [progress,setProgress]=useState(0);useEffect(()=>{let frame=0;function update(){frame=0;const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)}function schedule(){if(!frame)frame=requestAnimationFrame(update)}update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}},[path]);return <div className="reading-progress" aria-hidden="true" style={{transform:'scaleX('+progress+')'}}/>}

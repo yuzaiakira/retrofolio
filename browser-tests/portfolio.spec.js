@@ -189,3 +189,25 @@ test('contribution calendar uses real daily counts, ranges and aligned weeks',as
  await page.unroute('**/github-activity.json');await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'unavailable'}}));
  await page.reload();await expect(page.locator('.activity-panel')).toContainText('snapshot is unavailable');
 });
+
+test('home CRT terminal accepts commands, history, shortcuts and navigation',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/');
+ const crt=page.locator('.crt-case'), input=crt.getByRole('textbox',{name:'Workstation command'}),log=crt.getByRole('log');
+ await expect(crt).toBeVisible();await expect(log).toContainText('Portfolio shell loaded');
+ await input.fill('whoami');await input.press('Enter');await expect(log).toContainText('Akira Yuzai');
+ await input.press('ArrowUp');await expect(input).toHaveValue('whoami');
+ await crt.getByRole('button',{name:'projects',exact:true}).click();await expect(log).toContainText('Kourosh.py');
+ await crt.getByRole('button',{name:'clear',exact:true}).click();await expect(log).toHaveText('');
+ await crt.getByRole('button',{name:'Replay startup'}).click();await expect(log).toContainText('Portfolio shell loaded');
+ await input.fill('open works');await input.press('Enter');await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+});
+for(const width of [390,1280]){
+ test('footer actions align at '+width,async({page})=>{
+   await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/about');
+   const links=page.locator('footer .footer-links');
+   const boxes=await links.locator('a,button').evaluateAll(nodes=>nodes.map(el=>{const r=el.getBoundingClientRect();return {top:r.top,height:r.height,bottom:r.bottom}}));
+   expect(boxes).toHaveLength(4);expect(Math.max(...boxes.map(b=>b.top))-Math.min(...boxes.map(b=>b.top))).toBeLessThanOrEqual(1);
+   expect(Math.max(...boxes.map(b=>b.bottom))-Math.min(...boxes.map(b=>b.bottom))).toBeLessThanOrEqual(1);
+   await links.getByRole('button',{name:'Back to top'}).click();await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+ });
+}
