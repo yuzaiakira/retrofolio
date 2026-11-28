@@ -167,7 +167,7 @@ test('contribution calendar uses real daily counts, ranges and aligned weeks',as
  await page.setViewportSize({width:320,height:800});
  await page.emulateMedia({reducedMotion:'reduce'});
  const days=Array.from({length:365},(_,i)=>({date:new Date(Date.UTC(2025,0,1+i)).toISOString().slice(0,10),count:i===364?12:i===363?3:0,level:i===364?4:i===363?2:0}));
- await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[{name:'Rust',count:1}],calendar:{source:'github-public-profile',days,total:15,from:days[0].date,to:days.at(-1).date},commits:[],partial:false}}));
+ await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',username:'yuzaiakira',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[{name:'Rust',count:1}],calendar:{source:'github-public-profile',days,total:15,from:days[0].date,to:days.at(-1).date},commits:[],partial:false}}));
  await page.goto('/#/');
  const panel=page.locator('.contribution-panel');
  await expect(panel.getByRole('heading',{name:'GitHub contributions'})).toBeVisible();
@@ -183,7 +183,7 @@ test('contribution calendar uses real daily counts, ranges and aligned weeks',as
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
  await expect(page.locator('.activity-panel')).toContainText('Rust');
  await page.unroute('**/github-activity.json');
- await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[],calendar:null,commits:[],partial:true}}));
+ await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'ok',username:'yuzaiakira',generatedAt:'2025-12-31T12:00:00Z',publicRepos:3,stars:2,followers:1,languages:[],calendar:null,commits:[],partial:true}}));
  await page.reload();await expect(panel).toContainText('calendar is unavailable');
  await expect(panel.locator('button.contribution-cell')).toHaveCount(0);
  await page.unroute('**/github-activity.json');await page.route('**/github-activity.json',r=>r.fulfill({json:{status:'unavailable'}}));

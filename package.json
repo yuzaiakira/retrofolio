@@ -8,8 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
-    "test:browser": "playwright test",
-    "snapshot:github": "node scripts/github-activity.mjs"
+    "test:browser": "node scripts/test-builds.mjs && playwright test",
+    "snapshot:github": "node scripts/github-activity.mjs",
+    "validate:config": "node -e \"import('./src/content.js').then(()=>console.log('Configuration valid'))\""
   },
   "dependencies": {
     "react": "18.3.1",

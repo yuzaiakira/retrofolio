@@ -70,7 +70,7 @@ The workstation is an explicitly simulated shell, not a Linux VM or remote comma
 
 ## GitHub contribution dashboard
 
-The homepage includes a static snapshot of the configured public GitHub profile:
+The homepage includes a static snapshot of the public GitHub profile configured in `retrofolio.config.js`:
 
 - Repository count, stars on listed repositories and followers.
 - A calendar based on GitHub's signed-out public profile contribution data, not a count of PushEvents.
@@ -180,16 +180,68 @@ npm run test:browser
 
 On Linux CI runners, use `npx playwright install --with-deps chromium` to install supported system dependencies. The automated suite covers routing, content, contribution parsing, command handling, responsive layouts at 320, 390, 768, 1024 and 1440 pixels, theme persistence, motion, global search, terminal keyboard and touch interactions, Lab tools, contribution calendar and footer alignment.
 
-## Customize your portfolio
+## Customize your portfolio — one configuration file
 
-1. Edit [src/content.js](src/content.js) for the author name, biography, public GitHub profile, projects, skills and journal entries.
-2. Update the design tokens and layout in [src/styles.css](src/styles.css), [src/editorial.css](src/editorial.css) and [src/expansion.css](src/expansion.css).
-3. Adjust the theme definitions and command palette in [src/NavigationTools.jsx](src/NavigationTools.jsx).
-4. Customize the CRT prompt and boot messages in [src/Terminal.jsx](src/Terminal.jsx), its frame in [src/workstation.css](src/workstation.css), and the simulated commands in [src/terminalCommands.js](src/terminalCommands.js). Update author-specific prompt and screen labels when forking.
-5. Modify artwork in [src/PixelArt.jsx](src/PixelArt.jsx), experiments in [src/CreativeLab.jsx](src/CreativeLab.jsx) and animations in [src/motion.css](src/motion.css).
-6. Refresh GitHub data with `npm run snapshot:github` after changing the profile URL.
-7. Update [index.html](index.html), including title, description, canonical URL and social-sharing metadata; replace the favicon, homepage and repository URLs for your own site.
-8. Review the starter journal entries, public project descriptions, links and resume before publication. Replace author-specific content with your own verified information.
+Open **[retrofolio.config.js](retrofolio.config.js)** at the repository root. This is the single source of truth for personal identity, content and appearance. You do not need to edit React components, CSS or HTML to replace the original author's details.
+
+| Section | Configuration |
+| --- | --- |
+| `site` | Site name, public URL, repository URL, language metadata, description, social description, favicon, initial theme, storage key and GitHub dashboard |
+| `profile` | Name, credit name, GitHub URL, introduction, biography, interests, contact links, experience, education and resume text |
+| `home` | Hero headline, issue/edition labels, workstation visibility and caption, focus areas, development process and contact headline |
+| `footer` | Tagline, attribution prefix and optional attribution link |
+| `terminal` | Username, hostname, directory, machine labels, boot messages, status, Lab greeting and custom text commands |
+| `themes` | Theme names, CSS palette tokens, light/dark color scheme and CRT colors |
+| `pixelArt` | Illustration colors |
+| `lab` | Drawing colors, default paint color and palette explorer palettes |
+| `projects`, `articles` | Complete project case studies and journal content |
+
+### Quick personalization
+
+Edit the corresponding values in the existing configuration. For example:
+
+```js
+// In the existing profile object:
+name: 'Your Name',
+creditName: 'Your Name',
+github: 'https://github.com/your-username',
+links: [
+  { label: 'Email', url: 'mailto:you@example.com' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-profile/' }
+],
+
+// In site:
+name: 'My Portfolio',
+url: 'https://your-username.github.io/your-repository/',
+repository: 'https://github.com/your-username/your-repository',
+defaultTheme: 'light',
+
+// In terminal:
+username: 'developer',
+hostname: 'portfolio',
+directory: '~',
+bootMessages: ['PORTFOLIO BIOS', 'Welcome to my workspace.'],
+customCommands: { hello: 'Hello, visitor!' },
+```
+
+Replace the example projects and articles declared near the top of the file. Empty arrays are supported. Set optional GitHub or repository URLs to an empty string to remove their links. Set `site.githubActivity: false` to hide the dashboard and skip public data retrieval, or `home.showWorkstation: false` to hide the CRT. Extra contact links accept HTTPS and mailto URLs. All configuration is public: never store API keys, passwords or private data.
+
+### Customize colors
+
+Each theme contains `id`, `name`, `scheme`, `tokens` and `crt`. Copy an existing palette to add a theme with a unique ID, or edit the supplied palettes. Keep the required light and dark IDs for system preference and the quick toggle. Color values must be valid hexadecimal colors. Theme tokens control the page background, surface, text, muted text, accent, borders, strong surfaces, button text, drawing canvas, artwork backgrounds and shadows. CRT tokens control the case, edge, highlights, case text, screen and phosphor. The theme selector, startup theme and theme-color metadata are derived from the configuration. Check contrast and mobile layouts after changing colors.
+
+### Validate and publish
+
+```bash
+npm run validate:config
+npm run snapshot:github
+npm run build
+npm run preview
+```
+
+The Vite build generates the homepage SEO metadata, social tags, canonical URL, favicon link and theme CSS from the configuration. The GitHub snapshot is tied to the configured account; a snapshot from another user is not displayed. Rebuild after changing configuration; restart the development server if build-time metadata or theme settings change.
+
+The regression suite uses a frozen demo configuration and a separate alternate-profile fixture, so changing your name, projects or themes does not invalidate demo-specific tests. Test builds use separate output directories and never modify the live configuration or production `dist/`.
 
 ## Deploy to GitHub Pages
 
@@ -212,11 +264,15 @@ retrofolio/
 ├── public/
 │   ├── favicon.svg
 │   └── github-activity.json
+├── retrofolio.config.js       # Edit this file to personalize the site
+├── customization-tests/configuration.spec.js
 ├── scripts/
 │   ├── contribution-calendar.mjs
-│   └── github-activity.mjs
+│   ├── github-activity.mjs
+│   └── test-builds.mjs
 ├── src/
-│   ├── content.js
+│   ├── content.js             # Configuration exports
+│   ├── configSchema.js
 │   ├── main.jsx
 │   ├── routes.js
 │   ├── usePageTransition.js
@@ -236,7 +292,9 @@ retrofolio/
 ├── tests/
 │   ├── content.test.js
 │   ├── contribution-calendar.test.js
-│   └── terminal.test.js
+│   ├── terminal.test.js
+│   ├── config.test.js
+│   └── fixtures/              # Test-only configurations
 ├── index.html
 ├── package.json
 ├── playwright.config.js
@@ -249,7 +307,7 @@ retrofolio/
 
 Retrofolio provides semantic content, keyboard navigation, visible focus states, touch-friendly controls and reduced-motion support. Page transitions use a 260 ms exit and 540 ms entrance, with immediate navigation for reduced-motion users. The contribution calendar has independent horizontal scrolling on small displays. Local experiments and the shell do not send visitor input to a server.
 
-The homepage includes descriptive search metadata, a canonical URL and Open Graph/social-sharing tags. Hash-based routes are client-side views rather than individually prerendered documents; search engines may not index individual articles and projects separately.
+The homepage includes configuration-generated descriptive search metadata, a canonical URL and Open Graph/social-sharing tags. Hash-based routes are client-side views rather than individually prerendered documents; search engines may not index individual articles and projects separately.
 
 ## Contributing
 

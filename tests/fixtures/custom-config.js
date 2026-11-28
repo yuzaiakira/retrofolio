@@ -1,0 +1,11 @@
+import demo from './demo-config.js';
+const config=structuredClone(demo);
+Object.assign(config.site,{name:'Nova Portfolio',url:'https://example.org/portfolio/',repository:'https://github.com/example-developer/portfolio',description:'Nova custom portfolio metadata.',socialDescription:'Nova social description.',defaultTheme:'ocean',storageKey:'nova-theme'});
+Object.assign(config.profile,{name:'Nova Developer',creditName:'Nova',github:'https://github.com/example-developer',intro:'Independent maker.',bio:'A custom biography.',aboutSummary:'My custom summary.',resumeSummary:'A custom resume.',interests:['TypeScript'],links:[{label:'Email',url:'mailto:hello@example.org'}],experience:[{title:'Engineer',organization:'Example Studio',period:'2024–2026',description:'Builds tools.'}],education:[],resumeNote:''});
+config.home.headline=['MAKE.','THINGS.'];config.home.focusAreas=[];config.home.process=[];
+config.footer.tagline='Nova footer';config.footer.creditPrefix='Created by ';config.footer.creditUrl='';
+Object.assign(config.terminal,{username:'nova',hostname:'studio',directory:'~',bootMessages:['NOVA BIOS','Ready.'],customCommands:{hello:'Hello from Nova!'},machineName:'NOVA / 01',status:'ONLINE'});
+const ocean=structuredClone(config.themes[0]);Object.assign(ocean,{id:'ocean',name:'Ocean'});Object.assign(ocean.tokens,{bg:'#dbeafe',accent:'#234567'});ocean.crt.phosphor='#98dcee';config.themes.push(ocean);
+config.projects=[{slug:'custom-tool',title:'Custom Tool',category:'Tools',type:'Utility',status:'Prototype',year:'2026',stack:['TypeScript'],art:'terminal',url:'',summary:'A custom project.',sections:[['Overview','Custom project body.']]}];
+config.articles=[];
+export default config;

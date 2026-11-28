@@ -26,7 +26,7 @@
 .crt-controls .status-light{background:#49613c;border:1px solid #31412a;box-shadow:0 0 3px #78975b}
 .crt-controls .boot-button{min-height:44px;margin:0;padding:4px 7px;width:auto;border:1px solid var(--case-edge);background:var(--case-light);color:#403b31;font:.63rem var(--mono)}
 .crt-stand{display:grid;justify-items:center;filter:drop-shadow(2px 3px 0 var(--shadow))}
-.crt-stand div:first-child{width:37%;height:13px;background:#a49a85;border:1px solid #766f5f;border-top:0}
+.crt-stand div:first-child{width:37%;height:13px;background:var(--crt-edge);border:1px solid var(--crt-edge);border-top:0}
 .crt-stand div:last-child{width:72%;height:11px;background:var(--crt-case);border:1px solid var(--crt-edge);border-radius:4px 4px 2px 2px}
 .crt-caption{font:.68rem/1.5 var(--mono);color:var(--muted);text-align:center;margin-top:12px}
 .crt-caption code{color:var(--ink)}
@@ -53,3 +53,5 @@ footer .footer-links>.back-top:hover{color:var(--accent)}
 .crt-shell .shell-prompt:focus-within .shell-block-cursor{display:none}
 @media(max-width:359px){.shell-prompt-label{font-size:.64rem}.shell-block-cursor{left:calc(18ch * .88 + .45em)}}
 @media(prefers-reduced-motion:reduce){.shell-block-cursor{animation:none!important}}
+
+.hero-grid.no-workstation{grid-template-columns:1fr}.crt-shell .shell-prompt-label{max-width:65%;white-space:normal;overflow-wrap:anywhere}.crt-shell .shell-block-cursor{position:static;flex:0 0 .65em;align-self:center;order:2}.crt-shell .shell-prompt textarea{order:3}.crt-shell .shell-prompt:has(.shell-block-cursor):not(:focus-within) textarea{flex:1}

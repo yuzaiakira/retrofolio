@@ -1,5 +1,5 @@
 // Shared validation for Node (build, snapshot) and browser.
-const hex=/^#[0-9a-f]{3,8}$/i;
+const hex=/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const colorKeys=['bg','surface','ink','muted','accent','line','strong','button-text','canvas','art','shadow'];
 const crtKeys=['case','edge','light','text','screen','phosphor'];
 const fail=message=>{throw new Error('retrofolio.config.js: '+message)};
@@ -15,6 +15,7 @@ export function validateConfig(c){
  for(const key of ['site','profile','home','footer','terminal','lab','pixelArt'])if(!c[key]||typeof c[key]!=='object')fail(key+' must be an object');
  const {site,profile,home,footer,terminal,themes,lab}=c;
  for(const key of ['name','description','socialDescription','language','favicon','storageKey'])str(site[key],'site.'+key);
+ if(!/^(?:\.\/|\/)[\w./-]+$/.test(site.favicon))url(site.favicon,'site.favicon');
  url(site.url,'site.url');url(site.repository,'site.repository',true);
  if(typeof site.githubActivity!=='boolean'||typeof home.showWorkstation!=='boolean')fail('feature settings must be boolean');
  for(const key of ['name','creditName','intro','bio','aboutSummary','resumeSummary','resumeNote'])str(profile[key],'profile.'+key,true);
