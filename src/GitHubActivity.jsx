@@ -1,11 +1,11 @@
 import React,{useEffect,useState} from 'react';
-import {profile} from './content.js';
+import {profile,githubUser} from './content.js';
 import {ContributionCalendar} from './ContributionCalendar.jsx';
 const number=n=>typeof n==='number'?n.toLocaleString('en-US'):'—';
 export function GitHubActivity(){
  const [snapshot,setSnapshot]=useState(null),[error,setError]=useState(false);
  useEffect(()=>{let mounted=true;fetch(import.meta.env.BASE_URL+'github-activity.json').then(r=>{if(!r.ok)throw Error('Snapshot unavailable');return r.json()}).then(data=>{if(mounted)setSnapshot(data)}).catch(()=>{if(mounted)setError(true)});return()=>{mounted=false}},[]);
- const data=snapshot?.status==='ok'?snapshot:null;
+ const data=snapshot?.status==='ok'&&snapshot.username?.toLowerCase()===githubUser.toLowerCase()?snapshot:null;
  const max=Math.max(1,...(data?.languages||[]).map(l=>l.count));
  return <div className="activity-panel"><div className="activity-heading"><div><p className="eyebrow">Public data / GitHub</p><h3>Developer activity</h3></div><a className="button" href={profile.github} target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div>
  {!data&&<p role="status">{error||snapshot?'Public activity snapshot is unavailable. Visit GitHub for current data.':'Loading public activity snapshot…'}</p>}

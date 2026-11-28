@@ -1,7 +1,7 @@
 /* Five cohesive retro palettes; the original paper and graphite tokens remain intact. */
-:root[data-theme=gameboy]{color-scheme:light;--bg:#cbd59b;--surface:#b9c68a;--ink:#263b22;--muted:#354c2c;--accent:#3d582b;--line:#819357;--strong:#263b22;--button-text:#e3eac1;--canvas:#d7e0ad;--art:#a9ba77;--shadow:#263b2229}
-:root[data-theme=amber]{color-scheme:dark;--bg:#201b14;--surface:#362b1c;--ink:#f0d09a;--muted:#d0aa72;--accent:#f0ad55;--line:#836640;--strong:#e9bd77;--button-text:#201b14;--canvas:#44321e;--art:#4a3924;--shadow:#0005}
-:root[data-theme=macintosh]{color-scheme:light;--bg:#e7e5df;--surface:#d8d6cf;--ink:#292929;--muted:#505050;--accent:#414141;--line:#92918c;--strong:#292929;--button-text:#f2f1eb;--canvas:#f2f1eb;--art:#c9c7c0;--shadow:#0002}
+
+
+
 .utility-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0}
 .utility-search,.theme-select{font:.76rem var(--mono);display:flex;align-items:center;gap:8px}
 .utility-search{border:1px solid var(--line);background:var(--surface);padding:8px 12px;min-height:44px;color:var(--ink)}

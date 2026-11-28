@@ -1,5 +1,6 @@
+import {pixelArt} from './content.js';
 export default function PixelArt({kind='computer',className=''}) {
-  const colors={ink:'#343b32',shadow:'#797b68',case:'#c2b9a2',screen:'#a9b393',accent:'#a45d43',paper:'#ece4ce'};
+  const colors=pixelArt;
   const c=colors;
   return <svg className={className} viewBox="0 0 160 112" aria-hidden="true" shapeRendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
     <path d="M8 100H152V103H8Z" fill="currentColor" opacity=".16"/>

@@ -1,16 +1,11 @@
 /* A CSS-built vintage CRT, with a real interactive browser shell. */
 .crt-workstation{min-width:0;margin:16px 0 10px}
-.crt-case{--case:#c7bda3;--case-edge:#766f5f;--case-light:#f0e5c7;background:var(--case);color:#403b31;border:2px solid var(--case-edge);border-radius:16px 16px 9px 9px;padding:clamp(8px,2.4vw,14px);box-shadow:inset 3px 3px 0 var(--case-light),inset -4px -4px 0 #a69b83,3px 4px 0 var(--shadow)}
-:root[data-theme=dark] .crt-case,:root[data-theme=amber] .crt-case{--case:#81796a;--case-edge:#504a40;--case-light:#a59a85;color:#f5ebd6}
-:root[data-theme=gameboy] .crt-case{--case:#a9b879;--case-edge:#52633a;--case-light:#dbe4a9}
-:root[data-theme=macintosh] .crt-case{--case:#c8c6bf;--case-edge:#77756f;--case-light:#eeede7}
+.crt-case{--case:var(--crt-case);--case-edge:var(--crt-edge);--case-light:var(--crt-light);background:var(--case);color:var(--crt-text);border:2px solid var(--case-edge);border-radius:16px 16px 9px 9px;padding:clamp(8px,2.4vw,14px);box-shadow:inset 3px 3px 0 var(--case-light),inset -4px -4px 0 #a69b83,3px 4px 0 var(--shadow)}
 .crt-nameplate{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font:700 .61rem/1.3 var(--mono);letter-spacing:.035em;margin:2px 3px 10px}
 .crt-bezel{background:#5b574c;border:2px solid #47443b;border-radius:15px;padding:7px;box-shadow:inset 2px 2px 0 #39382f,inset -2px -2px 0 #8e8876}
-.crt-screen{min-width:0;background:#18231c;border:2px solid #101711;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 15px #101a12;animation:crt-startup .7s ease-out backwards}
-.terminal-crt{position:relative;background:#18231c;color:#c5d8ad;border:0;padding:10px;font:clamp(.72rem,1.35vw,.83rem)/1.5 var(--mono);isolation:isolate}
+.crt-screen{min-width:0;background:var(--crt-screen);border:2px solid #101711;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 15px #101a12;animation:crt-startup .7s ease-out backwards}
+.terminal-crt{position:relative;background:var(--crt-screen);color:var(--crt-phosphor);border:0;padding:10px;font:clamp(.72rem,1.35vw,.83rem)/1.5 var(--mono);isolation:isolate}
 .terminal-crt::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(0deg,#00000010 0px,#00000010 1px,transparent 1px,transparent 4px);z-index:2}
-:root[data-theme=amber] .terminal-crt{background:#201a12;color:#f0c27d}
-:root[data-theme=macintosh] .terminal-crt{background:#222;color:#efeee8}
 .terminal-screen-header{font:.61rem/1.3 var(--mono);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid currentColor;padding-bottom:7px;opacity:.85}
 .terminal-crt .terminal-output{height:clamp(150px,22vw,205px);padding:10px 0;scrollbar-width:thin}
 .terminal-line{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
@@ -32,7 +27,7 @@
 .crt-controls .boot-button{min-height:44px;margin:0;padding:4px 7px;width:auto;border:1px solid var(--case-edge);background:var(--case-light);color:#403b31;font:.63rem var(--mono)}
 .crt-stand{display:grid;justify-items:center;filter:drop-shadow(2px 3px 0 var(--shadow))}
 .crt-stand div:first-child{width:37%;height:13px;background:#a49a85;border:1px solid #766f5f;border-top:0}
-.crt-stand div:last-child{width:72%;height:11px;background:#c7bda3;border:1px solid #766f5f;border-radius:4px 4px 2px 2px}
+.crt-stand div:last-child{width:72%;height:11px;background:var(--crt-case);border:1px solid var(--crt-edge);border-radius:4px 4px 2px 2px}
 .crt-caption{font:.68rem/1.5 var(--mono);color:var(--muted);text-align:center;margin-top:12px}
 .crt-caption code{color:var(--ink)}
 @keyframes crt-startup{from{opacity:.35}to{opacity:1}}

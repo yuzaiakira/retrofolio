@@ -1,13 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {projects,articles} from './content.js';
-export const themes=[
-{id:'light',name:'Classic Paper',background:'#f3f0e5'},
-{id:'dark',name:'Graphite',background:'#20231f'},
-{id:'gameboy',name:'Game Boy',background:'#cbd59b'},
-{id:'amber',name:'Amber CRT',background:'#201b14'},
-{id:'macintosh',name:'Vintage Macintosh',background:'#e7e5df'}
-];
-export const themeFor=id=>themes.find(t=>t.id===id)||themes[0];
+import {projects,articles,themes} from './content.js';
+export {themes} from './content.js';
+export const themeFor=id=>themes.find(t=>t.id===id)||themes.find(t=>t.id==='light');
 export const nextTheme=id=>themes[(themes.indexOf(themeFor(id))+1)%themes.length].id;
 export function ThemeSelect({theme,setTheme}){return <label className="theme-select"><span>Theme</span><select aria-label="Theme" value={theme} onChange={e=>setTheme(e.target.value)}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>}
 const routes=[['Home','/'],['Works','/works'],['Journal','/journal'],['Lab','/lab'],['About','/about'],['Contact','/contact'],['Résumé','/resume']];

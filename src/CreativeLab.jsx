@@ -1,10 +1,11 @@
+import {lab} from './content.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {Terminal} from './Terminal.jsx';
 
-const colors=['#343b32','#a45d43','#a9b393','#c2b9a2','#f3f0e5','#617b93','#d6a64f',''];
+const colors=lab.paintColors;
 function line(a,b,n){const out=[];let x=a%n,y=Math.floor(a/n),tx=b%n,ty=Math.floor(b/n),dx=Math.abs(tx-x),dy=-Math.abs(ty-y),sx=x<tx?1:-1,sy=y<ty?1:-1,err=dx+dy;while(true){out.push(y*n+x);if(x===tx&&y===ty)break;const e=2*err;if(e>=dy){err+=dy;x+=sx}if(e<=dx){err+=dx;y+=sy}}return out}
 export function PixelEditor(){
- const [size,setSize]=useState(8),[pixels,setPixels]=useState(()=>Array(64).fill('')),[color,setColor]=useState('#a45d43'),[tool,setTool]=useState('pencil'),[undo,setUndo]=useState([]),[redo,setRedo]=useState([]);
+ const [size,setSize]=useState(8),[pixels,setPixels]=useState(()=>Array(64).fill('')),[color,setColor]=useState(lab.defaultPaint),[tool,setTool]=useState('pencil'),[undo,setUndo]=useState([]),[redo,setRedo]=useState([]);
  const data=useRef(pixels),stroke=useRef(null),grid=useRef(null);
  function apply(next){data.current=next;setPixels(next)}
  function remember(prev){setUndo(h=>[...h.slice(-29),prev]);setRedo([])}

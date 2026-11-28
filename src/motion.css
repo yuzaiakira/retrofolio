@@ -3,7 +3,7 @@
 body{transition:background-color .25s ease,color .25s ease}
 .hero-grid>div{animation:none}
 .animated-headline{position:relative;line-height:.96!important}
-.headline-line{display:block;position:relative;white-space:nowrap;overflow:clip;padding:.09em .025em .09em 0;margin:-.09em 0}
+.headline-line{display:block;position:relative;white-space:normal;overflow-wrap:anywhere;overflow:clip;padding:.09em .025em .09em 0;margin:-.09em 0}
 .headline-word{display:inline-block;animation:headline-reveal .72s var(--motion-ease) backwards;animation-delay:calc(90ms + var(--word-index)*135ms)}
 .headline-space{position:absolute;width:0;overflow:hidden}
 .hero .intro-name,.hero .lede,.hero .actions{animation:editorial-rise .6s var(--motion-ease) backwards}
@@ -60,3 +60,5 @@ body{transition:background-color .25s ease,color .25s ease}
 /* Personal credit and responsive wordmark. */
 .copyright a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.copyright a:hover{color:var(--accent)}
 @media(max-width:359px){.header .brand{font-size:.92rem}.header .header-inner{gap:6px}}
+
+.headline-word{max-width:100%;overflow-wrap:anywhere}

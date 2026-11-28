@@ -1,6 +1,6 @@
 /* Editorial expansion: motion is optional, content is never hidden. */
-:root{--shadow:rgba(48,53,46,.13)}
-:root[data-theme=dark]{--shadow:rgba(0,0,0,.24)}
+
+
 .reading-progress{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform-origin:left;z-index:20;pointer-events:none}
 .hero-grid>div{min-width:0}.hero h1{font-size:clamp(3.05rem,12vw,6.8rem)}
 .hero-figure{box-shadow:6px 6px 0 var(--shadow)}

@@ -1,14 +1,11 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {resolveCommand,completeCommand} from './terminalCommands.js';
+import {terminal,shellPrompt} from './content.js';
 
-const bootLines=[
- {kind:'system',text:'RETROFOLIO BIOS  v1.0'},
- {kind:'system',text:'[OK] Portfolio shell loaded.'},
- {kind:'text',text:'Welcome, visitor. Type help to explore.'}
-];
+const bootLines=terminal.bootMessages.map((text,i)=>({kind:i<2?'system':'text',text}));
 export function Terminal(props){return props.variant==='crt'?<CrtShell inputLabel={props.inputLabel}/>:<LabTerminal {...props}/>}
 function LabTerminal({variant='lab',inputLabel='Terminal command'}){
- const [lines,setLines]=useState(()=>variant==='crt'?bootLines:[{kind:'system',text:'Retrofolio shell 1.0'},{kind:'text',text:'Type help to list available commands.'}]);
+ const [lines,setLines]=useState(()=>variant==='crt'?bootLines:[{kind:'system',text:terminal.labWelcome},{kind:'text',text:'Type help to list available commands.'}]);
  const [value,setValue]=useState('');
  const output=useRef(null),input=useRef(null),history=useRef([]),cursor=useRef(0),draft=useRef('');
  function run(raw){
@@ -31,14 +28,14 @@ function LabTerminal({variant='lab',inputLabel='Terminal command'}){
  }
  useEffect(()=>{if(output.current)output.current.scrollTop=output.current.scrollHeight},[lines]);
  return <div className={'terminal-box terminal-'+variant}>
-   {variant==='crt'&&<div className="terminal-screen-header"><span>AKIRA@RETROFOLIO</span><span>80 COL / WEB</span></div>}
+   {variant==='crt'&&<div className="terminal-screen-header"><span>{(terminal.username+'@'+terminal.hostname).toUpperCase()}</span><span>80 COL / WEB</span></div>}
    <div ref={output} className="terminal-output" role="log" aria-label="Terminal output" aria-live="polite" tabIndex={0}>{lines.map((l,i)=><div className={'terminal-line '+l.kind} key={i}>{l.text}</div>)}</div>
    <form onSubmit={e=>{e.preventDefault();run(value)}}><label><span aria-hidden="true">$</span><input ref={input} aria-label={inputLabel} value={value} onChange={e=>setValue(e.target.value)} onKeyDown={recall} autoComplete="off" autoCapitalize="none" spellCheck="false" maxLength={200} placeholder="help"/></label><button type="submit">Run</button></form>
    <div className="terminal-shortcuts" aria-label="Quick commands">{['help','projects','about','clear'].map(cmd=><button type="button" key={cmd} onClick={()=>{run(cmd);input.current?.focus({preventScroll:true})}}>{cmd}</button>)}</div>
  </div>
 }
 
-const prompt='akira@retrofolio:~$';
+const prompt=shellPrompt;
 function CrtShell({inputLabel='Workstation command'}){
  const [lines,setLines]=useState(bootLines),[value,setValue]=useState('');
  const screen=useRef(null),input=useRef(null),history=useRef([]),cursor=useRef(0),draft=useRef('');
@@ -87,13 +84,13 @@ function CrtShell({inputLabel='Workstation command'}){
    input.current?.focus({preventScroll:true});bottom();
  }
  return <div className="terminal-box terminal-crt crt-shell">
-   <div className="terminal-screen-header"><span>AKIRA@RETROFOLIO</span><span>TTY 1 / SHELL</span></div>
+   <div className="terminal-screen-header"><span>{(terminal.username+'@'+terminal.hostname).toUpperCase()}</span><span>{terminal.screenLabel}</span></div>
    <div className="shell-scroll" ref={screen} onClick={focusScreen}>
      <div className="shell-history" role="log" aria-label="Terminal output" aria-live="polite">
        {lines.map((l,i)=><div className={'terminal-line '+l.kind} key={i}>{l.text}</div>)}
      </div>
      <form className="shell-prompt" onSubmit={e=>{e.preventDefault();run()}}>
-       <span className="shell-prompt-label" aria-hidden="true">akira@retrofolio<span>:</span>~$</span>
+       <span className="shell-prompt-label" aria-hidden="true">{prompt}</span>
        <textarea ref={input} aria-label={inputLabel} aria-describedby="crt-shell-instructions" rows={1} value={value} onChange={e=>setValue(e.target.value.replace(/[\r\n]/g,' '))} onKeyDown={key} autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="go" maxLength={200}/>
        {!value&&<span className="shell-block-cursor" aria-hidden="true"/>}
      </form>

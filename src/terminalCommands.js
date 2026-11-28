@@ -1,6 +1,6 @@
-import {profile,projects} from './content.js';
+import {profile,projects,terminal} from './content.js';
 
-export const commandNames=['help','about','projects','skills','clear','date','whoami','github','ls','pwd','open','history'];
+export const commandNames=['help','about','projects','skills','clear','date','whoami','github','ls','pwd','open','history',...Object.keys(terminal.customCommands)];
 const pages={home:'/',works:'/works',projects:'/works',journal:'/journal',lab:'/lab',about:'/about',contact:'/contact',resume:'/resume'};
 export function resolveCommand(raw,now=new Date()){
  const [command,...args]=raw.trim().toLowerCase().split(/\s+/);
@@ -18,9 +18,10 @@ export function resolveCommand(raw,now=new Date()){
    skills:profile.interests.join(' / '),
    date:now.toLocaleString(),
    whoami:profile.name,
-   github:profile.github,
+   github:profile.github||'No GitHub profile configured.',
    ls:'home/  works/  journal/  lab/  about/  contact/  resume/',
-   pwd:'/retrofolio'
+   pwd:'/'+terminal.hostname,
+   ...terminal.customCommands
  };
  return {type:'text',text:Object.hasOwn(replies,command)?replies[command]:'Unknown command. Type help.'};
 }
