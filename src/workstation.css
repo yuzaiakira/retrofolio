@@ -44,3 +44,17 @@ footer .footer-links>.back-top:hover{color:var(--accent)}
 @media(max-width:639px){.crt-case{padding:9px}.crt-bezel{padding:5px}.terminal-crt{padding:8px}.crt-controls{gap:5px}.crt-controls .boot-button{font-size:.61rem}.terminal-shortcuts{gap:4px}.terminal-shortcuts button{padding:5px 7px}}
 @media(max-width:359px){.crt-nameplate{font-size:.55rem}.terminal-screen-header{font-size:.55rem}.crt-controls{justify-content:space-between}.crt-vents{display:none}.terminal-shortcuts button{padding:4px 5px}}
 @media(prefers-reduced-motion:reduce){.crt-screen{animation:none!important}}
+
+/* The CRT uses one continuous shell surface, not a textbox/button toolbar. */
+.crt-shell .shell-scroll{height:clamp(195px,28vw,270px);overflow:auto;scrollbar-width:thin;padding:10px 0 7px;cursor:text;overscroll-behavior:contain}
+.crt-shell .shell-history{min-width:0}
+.crt-shell .shell-prompt{position:relative;display:flex;align-items:flex-start;gap:.45em;border:0;margin:6px 0 0;padding:0;min-width:0}
+.shell-prompt-label{font-weight:700;white-space:nowrap;line-height:24px;color:inherit}
+.shell-prompt-label span{opacity:.7}
+.crt-shell .shell-prompt textarea{display:block;flex:1;min-width:0;width:0;resize:none;overflow:hidden;border:0;border-radius:0;background:transparent;color:inherit;caret-color:currentColor;padding:0;margin:0;font:inherit;font-size:16px;line-height:24px;outline:none;box-shadow:none}
+.crt-shell .shell-prompt textarea:focus-visible{outline:none}
+.crt-shell .shell-prompt:focus-within .shell-prompt-label{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:3px}
+.shell-block-cursor{position:absolute;left:calc(18ch + .45em);top:4px;width:.65em;height:1.15em;background:currentColor;pointer-events:none;animation:cursor-blink 1.2s steps(2,end) 4}
+.crt-shell .shell-prompt:focus-within .shell-block-cursor{display:none}
+@media(max-width:359px){.shell-prompt-label{font-size:.64rem}.shell-block-cursor{left:calc(18ch * .88 + .45em)}}
+@media(prefers-reduced-motion:reduce){.shell-block-cursor{animation:none!important}}

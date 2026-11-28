@@ -190,16 +190,34 @@ test('contribution calendar uses real daily counts, ranges and aligned weeks',as
  await page.reload();await expect(page.locator('.activity-panel')).toContainText('snapshot is unavailable');
 });
 
-test('home CRT terminal accepts commands, history, shortcuts and navigation',async({page})=>{
+test('home CRT behaves like a continuous keyboard shell',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/#/');
- const crt=page.locator('.crt-case'), input=crt.getByRole('textbox',{name:'Workstation command'}),log=crt.getByRole('log');
+ const crt=page.locator('.crt-case'),screen=crt.locator('.shell-scroll'),input=crt.getByRole('textbox',{name:'Workstation command'}),log=crt.getByRole('log');
  await expect(crt).toBeVisible();await expect(log).toContainText('Portfolio shell loaded');
- await input.fill('whoami');await input.press('Enter');await expect(log).toContainText('Akira Yuzai');
- await input.press('ArrowUp');await expect(input).toHaveValue('whoami');
- await crt.getByRole('button',{name:'projects',exact:true}).click();await expect(log).toContainText('Kourosh.py');
- await crt.getByRole('button',{name:'clear',exact:true}).click();await expect(log).toHaveText('');
+ await expect(crt.locator('.crt-screen button')).toHaveCount(0);
+ await expect(crt.locator('.shell-prompt')).toContainText('akira@retrofolio:~$');
+ await log.getByText('Portfolio shell loaded',{exact:false}).click();await expect(input).toBeFocused();
+ await input.fill('who');await input.press('Tab');await expect(input).toHaveValue('whoami');
+ await input.press('Enter');await expect(log).toContainText('Akira Yuzai');await expect(input).toBeFocused();
+ await input.press('ArrowUp');await expect(input).toHaveValue('whoami');await input.press('ArrowDown');await expect(input).toHaveValue('');
+ await input.fill('projects');await input.press('Enter');await expect(log).toContainText('Kourosh.py');
+ await input.fill('history');await input.press('Enter');await expect(log).toContainText('2  projects');
+ await input.fill('unfinished');await input.press('Control+c');await expect(log).toContainText('unfinished^C');await expect(input).toHaveValue('');
+ await input.press('Control+l');await expect(log).toHaveText('');
+ await input.fill('help');await input.press('Enter');await expect(log).toContainText('Commands:');
+ await input.press('Shift+Tab');await expect(input).not.toBeFocused();
  await crt.getByRole('button',{name:'Replay startup'}).click();await expect(log).toContainText('Portfolio shell loaded');
- await input.fill('open works');await input.press('Enter');await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+ await input.fill('open wo');await input.press('Tab');await expect(input).toHaveValue('open works');
+ await input.press('Enter');await expect(page.locator('main')).toHaveAttribute('data-route','/works');
+});
+test('CRT touch viewport supports a native keyboard input and in-screen scrollback',async({browser})=>{
+ const context=await browser.newContext({viewport:{width:320,height:740},hasTouch:true,isMobile:true,reducedMotion:'reduce'});const page=await context.newPage();
+ try{await page.goto('/#/');const screen=page.locator('.shell-scroll'),input=page.getByRole('textbox',{name:'Workstation command'});
+ await input.tap();await expect(input).toBeFocused();await expect(input).toHaveAttribute('enterkeyhint','go');
+ for(let i=0;i<5;i++){await input.fill('help');await input.press('Enter')}
+ await expect.poll(()=>screen.evaluate(el=>Math.abs(el.scrollHeight-el.clientHeight-el.scrollTop))).toBeLessThanOrEqual(2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(321);
+ }finally{await context.close()}
 });
 for(const width of [390,1280]){
  test('footer actions align at '+width,async({page})=>{

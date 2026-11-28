@@ -19,7 +19,7 @@ export function Workstation(){
       </div>
     </div>
     <div className="crt-stand" aria-hidden="true"><div/><div/></div>
-    <p className="crt-caption">Interactive terminal · Try <code>help</code> to explore.</p>
+    <p className="crt-caption" id="crt-shell-instructions">Click the screen and type <code>help</code>, then press Enter. ↑ ↓ history · Tab complete · Shift+Tab leaves the shell.</p>
   </div>
 }
 export function ReadingProgress({path}){const [progress,setProgress]=useState(0);useEffect(()=>{let frame=0;function update(){frame=0;const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)}function schedule(){if(!frame)frame=requestAnimationFrame(update)}update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}},[path]);return <div className="reading-progress" aria-hidden="true" style={{transform:'scaleX('+progress+')'}}/>}
